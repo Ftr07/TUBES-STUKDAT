@@ -1,24 +1,20 @@
-#include "cust_management.h"
+#include "custmanagement.h"
 #include <iostream>
 #include <iomanip>
 
 using namespace std;
-// IMPLEMENTASI QUEUE ANTREAN PELANGGAN (LINIER)
 
 void createQueue(Queue &Q) {
     Q.head = nullptr;
     Q.tail = nullptr;
 }
-
 bool isEmpty(Queue Q) {
     return Q.head == nullptr;
 }
-
 void enqueue(Queue &Q, Customer data) {
     CustomerNode* newNode = new CustomerNode;
     newNode->info = data;
     newNode->next = nullptr;
-
     if (isEmpty(Q)) {
         Q.head = newNode;
         Q.tail = newNode;
@@ -27,12 +23,10 @@ void enqueue(Queue &Q, Customer data) {
         Q.tail = newNode;
     }
 }
-
 bool dequeue(Queue &Q, Customer &data) {
     if (isEmpty(Q)) {
         return false;
     }
-
     CustomerNode* temp = Q.head;
     data = temp->info;
     Q.head = Q.head->next;
@@ -40,31 +34,25 @@ bool dequeue(Queue &Q, Customer &data) {
     if (Q.head == nullptr) {
         Q.tail = nullptr;
     }
-
     delete temp;
     return true;
 }
-
 bool front(Queue Q, Customer &data) {
     if (isEmpty(Q)) {
         return false;
     }
-
     data = Q.head->info;
     return true;
 }
-
 void destroy(Queue &Q) {
     Customer dummy;
     while (dequeue(Q, dummy)) {}
 }
-
 void displayQueue(Queue Q, int batasWaktu) {
     if (isEmpty(Q)) {
         cout << "\nAntrean pelanggan sedang kosong.\n";
         return;
     }
-
     auto now = chrono::steady_clock::now();
     CustomerNode* curr = Q.head;
     int nomor = 1;
@@ -93,7 +81,6 @@ void displayQueue(Queue Q, int batasWaktu) {
         curr = curr->next;
     }
 }
-
 int removeExpiredCustomer(Queue &Q, int batasWaktu) {
     if (isEmpty(Q)) {
         return 0;
@@ -108,7 +95,7 @@ int removeExpiredCustomer(Queue &Q, int batasWaktu) {
         auto elapsed = chrono::duration_cast<chrono::seconds>(now - curr->info.waktuKedatangan).count();
         if (elapsed >= batasWaktu) {
             CustomerNode* expired = curr;
-            cout << "[!] Pelanggan #" << expired->info.idCustomer << " (" << expired->info.namaCustomer
+            cout << "\n[!] Pelanggan #" << expired->info.idCustomer << " (" << expired->info.namaCustomer
                  << ") keluar karena menunggu lebih dari " << batasWaktu << " detik.\n";
 
             curr = curr->next;
@@ -138,7 +125,6 @@ int removeExpiredCustomer(Queue &Q, int batasWaktu) {
     return removedCount;
 }
 
-// IMPLEMENTASI MULTI LINKED 
 void createMultiList(MultiList &L) {
     L = nullptr;
 }
@@ -209,7 +195,6 @@ bool createOrder(MultiList &L, int idCustomer, string namaCustomer, int idOrder)
         }
         currOrder->next = newOrder;
     }
-
     return true;
 }
 
@@ -255,7 +240,6 @@ bool addOrderItem(MultiList L, int idCustomer, int idOrder, int idMenu, string n
         }
         tailItem->next = newItem;
     }
-
     return true;
 }
 
@@ -280,7 +264,6 @@ void displayOrders(MultiList L) {
         cout << "\nBelum ada data pesanan tersimpan.\n";
         return;
     }
-
     cout << "\n==================== DAFTAR PESANAN PELANGGAN ====================\n";
     CustomerOrderNode* currCust = L;
     while (currCust != nullptr) {
